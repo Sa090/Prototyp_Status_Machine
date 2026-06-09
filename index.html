@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Factory Machine Status Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="top-bar">
+        <div>
+          <p class="eyebrow">Front-end prototype - Mock data only</p>
+          <h1>Factory Machine Status Dashboard</h1>
+        </div>
+        <div class="demo-note">No real machine data - No database - No API keys</div>
+      </header>
+
+      <main>
+        <section class="overview-grid" aria-label="Machine status summary">
+          <article class="summary-card">
+            <span class="summary-label">Total Machines</span>
+            <strong id="totalMachines">0</strong>
+          </article>
+          <article class="summary-card status-running">
+            <span class="summary-label">Running</span>
+            <strong id="runningMachines">0</strong>
+          </article>
+          <article class="summary-card status-warning">
+            <span class="summary-label">Warning</span>
+            <strong id="warningMachines">0</strong>
+          </article>
+          <article class="summary-card status-critical">
+            <span class="summary-label">Critical</span>
+            <strong id="criticalMachines">0</strong>
+          </article>
+          <article class="summary-card status-maintenance">
+            <span class="summary-label">Maintenance</span>
+            <strong id="maintenanceMachines">0</strong>
+          </article>
+        </section>
+
+        <section class="factory-strip" aria-label="Mock production line overview">
+          <div class="machine-visual visual-running">
+            <span></span>
+            <strong>Line A</strong>
+          </div>
+          <div class="machine-visual visual-warning">
+            <span></span>
+            <strong>Line B</strong>
+          </div>
+          <div class="machine-visual visual-critical">
+            <span></span>
+            <strong>Line C</strong>
+          </div>
+          <div class="machine-visual visual-maintenance">
+            <span></span>
+            <strong>Service Bay</strong>
+          </div>
+        </section>
+
+        <section class="workspace">
+          <div class="machine-list">
+            <div class="section-header">
+              <div>
+                <h2>Machine List</h2>
+                <p>Search and filter mock machine records for maintenance review.</p>
+              </div>
+              <button id="resetFilters" class="icon-button" type="button" title="Reset filters" aria-label="Reset filters">
+                Reset
+              </button>
+            </div>
+
+            <div class="filters" aria-label="Machine filters">
+              <label>
+                Search
+                <input id="searchInput" type="search" placeholder="Machine ID or name" />
+              </label>
+              <label>
+                Status
+                <select id="statusFilter">
+                  <option value="All">All statuses</option>
+                </select>
+              </label>
+              <label>
+                Risk
+                <select id="riskFilter">
+                  <option value="All">All risk levels</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Machine ID</th>
+                    <th>Machine Name</th>
+                    <th>Status</th>
+                    <th>Vibration</th>
+                    <th>Temp</th>
+                    <th>Risk</th>
+                    <th>Technician</th>
+                  </tr>
+                </thead>
+                <tbody id="machineTableBody"></tbody>
+              </table>
+            </div>
+            <div id="emptyState" class="empty-state" hidden>No machines found for the current filters.</div>
+          </div>
+
+          <aside class="detail-panel" aria-label="Selected machine details">
+            <div class="section-header compact">
+              <div>
+                <h2 id="detailName">Select a machine</h2>
+                <p id="detailId">Click a table row to inspect details.</p>
+              </div>
+            </div>
+
+            <dl class="detail-grid">
+              <div>
+                <dt>Status</dt>
+                <dd id="detailStatus">-</dd>
+              </div>
+              <div>
+                <dt>Risk Level</dt>
+                <dd id="detailRisk">-</dd>
+              </div>
+              <div>
+                <dt>Vibration Level</dt>
+                <dd id="detailVibration">-</dd>
+              </div>
+              <div>
+                <dt>Temperature</dt>
+                <dd id="detailTemperature">-</dd>
+              </div>
+              <div>
+                <dt>Last Maintenance</dt>
+                <dd id="detailMaintenance">-</dd>
+              </div>
+              <div>
+                <dt>Assigned Technician</dt>
+                <dd id="detailTechnician">-</dd>
+              </div>
+              <div>
+                <dt>Area</dt>
+                <dd id="detailArea">-</dd>
+              </div>
+              <div>
+                <dt>Demo Note</dt>
+                <dd id="detailNote">Mock data for learning and demo only.</dd>
+              </div>
+            </dl>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
